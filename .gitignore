@@ -1,0 +1,18 @@
+# Maven & Java
+backend/target/
+*.jar
+*.class
+uploads/
+
+# Node & Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+.env

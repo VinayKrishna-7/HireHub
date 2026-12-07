@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "HireHub API Collection",
+    "description": "End-to-end Postman collection for HireHub Job Portal & Recruitment Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Job Seeker",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Riya Verma\",\n  \"email\": \"riya@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"9876501234\",\n  \"role\": \"JOB_SEEKER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Saves JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) { pm.collectionVariables.set('token', res.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"yourpassword\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Jobs (Public)",
+      "item": [
+        {
+          "name": "Search & Filter Jobs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs?keyword=Java&page=0&size=9&sortBy=createdAt&sortDir=desc"
+          }
+        },
+        {
+          "name": "Get Job Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/jobs/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Job Seeker",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/seeker/profile"
+          }
+        },
+        {
+          "name": "Apply For Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/applications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobId\": 1,\n  \"coverLetter\": \"Passionate Java Full Stack Developer ready to contribute.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "My Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/applications/my"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Recruiter",
+      "item": [
+        {
+          "name": "Create Job Posting",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/recruiter/jobs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Spring Boot Microservices Engineer\",\n  \"category\": \"Backend Development\",\n  \"description\": \"Build resilient Java 17 microservices with MySQL & Docker.\",\n  \"requiredSkills\": \"Java 17, Spring Boot, MySQL, Docker\",\n  \"location\": \"Bengaluru\",\n  \"employmentType\": \"FULL_TIME\",\n  \"minSalary\": 1200000,\n  \"maxSalary\": 2000000,\n  \"minExperience\": 2,\n  \"maxExperience\": 5,\n  \"expirationDate\": \"2027-06-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Shortlist Application",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/recruiter/applications/1/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SHORTLISTED\",\n  \"notes\": \"Strong Java & Spring Boot background.\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin",
+      "item": [
+        {
+          "name": "Platform Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        }
+      ]
+    }
+  ]
+}
