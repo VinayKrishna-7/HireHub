@@ -1,12 +1,16 @@
 # HireHub
 
-Full-stack job portal and recruitment management system built with Java 17, Spring Boot 3, MySQL 8, and React.
+HireHub is a full-stack job portal and recruitment management system built with Java 17, Spring Boot 3, PostgreSQL/MySQL, and React. Search and filter open roles, manage PDF resumes, track applications, and schedule interviews from one clean workspace.
+
+[Live Demo](https://hirehub-frontend-3bmt.onrender.com)
+
+> Note: The demo is hosted on Render's free tier. If the service has been idle, the server automatically sleeps to conserve resources—please allow 30–50 seconds for the initial wake-up on your first visit. Once loaded, all features run normally.
 
 ## Tech Stack
 
-- **Backend:** Java 17, Spring Boot 3, Spring Security (JWT), Spring Data JPA, MySQL 8, Swagger
-- **Frontend:** React 18, Vite, React Router, Axios, Bootstrap 5
-- **Testing & Ops:** JUnit 5, Mockito, Docker, Docker Compose
+- **Backend:** Java 17, Spring Boot 3, Spring Security (JWT), Spring Data JPA, PostgreSQL / MySQL 8, Swagger
+- **Frontend:** React 18, Vite, React Router, Axios, Bootstrap 5, Lucide Icons
+- **Testing & Ops:** JUnit 5, Mockito, Docker, Render Blueprint
 
 ## Roles
 
@@ -59,5 +63,6 @@ npm run dev
 ├── frontend/      React SPA
 ├── database/      MySQL schema
 ├── postman/       API collection
+├── render.yaml    Render Blueprint
 └── docker-compose.yml
 ```
