@@ -20,6 +20,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -45,7 +46,7 @@ class JobServiceTest {
     @Test
     void createJob_minSalaryGreaterThanMax_shouldThrowBadRequest() {
         SecurityContextHolder.getContext().setAuthentication(
-                new UsernamePasswordAuthenticationToken("recruiter@test.local", null)
+                new UsernamePasswordAuthenticationToken("recruiter@test.local", null, List.of())
         );
         RecruiterProfile recruiter = new RecruiterProfile();
         recruiter.setId(1L);
