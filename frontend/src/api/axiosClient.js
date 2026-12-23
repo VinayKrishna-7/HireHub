@@ -1,10 +1,23 @@
 import axios from 'axios';
 import { handleOfflineRequest } from './offlineStore';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api')
+    .trim()
+    .replace(/\/+$/, '');
+  if (raw.startsWith('/')) return raw;
+  const withProtocol =
+    raw.startsWith('http://') || raw.startsWith('https://') ? raw : `https://${raw}`;
+  return withProtocol.endsWith('/api') ? withProtocol : `${withProtocol}/api`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
 function isLocalFallbackActive() {
-  return sessionStorage.getItem('hirehub_local_fallback') === 'true';
+  return isLocalHost && sessionStorage.getItem('hirehub_local_fallback') === 'true';
 }
 
 function enableLocalFallback() {
@@ -13,7 +26,7 @@ function enableLocalFallback() {
 
 const axiosClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 2500,
+  timeout: isLocalHost ? 3000 : 60000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -36,7 +49,7 @@ axiosClient.interceptors.request.use(
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (!error.response && error.config && !error.config._retriedFallback) {
+    if (isLocalHost && !error.response && error.config && !error.config._retriedFallback) {
       error.config._retriedFallback = true;
       enableLocalFallback();
       return handleOfflineRequest(error.config);

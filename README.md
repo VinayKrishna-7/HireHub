@@ -16,6 +16,13 @@ Full-stack job portal and recruitment management system built with Java 17, Spri
 
 ## Getting Started
 
+### Deploy on Render
+
+This repository includes a `render.yaml` Blueprint for deploying PostgreSQL, the Spring Boot API, and the React frontend together on Render:
+
+1. In Render, choose **New + → Blueprint** and connect `VinayKrishna-7/HireHub`.
+2. Render provisions `hirehub-db` (PostgreSQL), `hirehub-backend` (Docker Web Service), and `hirehub-frontend` (Static Site).
+
 ### Docker
 
 ```bash
